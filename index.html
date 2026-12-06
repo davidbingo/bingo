@@ -34,7 +34,11 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visi
 .sync{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px}.sync i{width:9px;height:9px;border-radius:50%;background:var(--mut)}.sync.on i{background:var(--G)}
 .lnk{border:0;background:none;color:var(--mut);text-decoration:underline;text-underline-offset:3px;font-size:14px;min-height:36px;padding:0 4px}
 .LB{background:var(--B)}.LI{background:var(--I)}.LN{background:var(--N)}.LG{background:var(--G)}.LO{background:var(--O)}
-body.show .top{display:none}
+body.show .top,body.solo .top{display:none}
+body.solo #viewP{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}body.solo .track{flex:1;min-height:0}body.solo .slide{align-content:center;padding:6px 14px}
+body.solo .slide .card{width:min(100%,440px,calc(100dvh - 270px));min-width:220px}body.solo .pbar{padding:8px 16px}body.solo .pbar .ball{--s:46px}body.solo .st{min-height:24px;font-size:15px}body.solo .st.won{font-size:24px}body.solo .nav{padding:2px 16px}body.solo .nav .btn{min-height:40px;width:44px}
+.pfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:2px 16px 8px;flex-wrap:wrap}
+.foot{text-align:center;color:var(--mut);font-size:13px;padding:20px 16px 28px}body.show .foot,body.solo .foot{display:none}
 </style>
 <header class="top"><div class="wrap">
   <div class="logo" aria-label="Bingó"><span class="LB">B</span><span class="LI">I</span><span class="LN">N</span><span class="LG">G</span><span class="LO">O</span></div>
@@ -60,12 +64,15 @@ body.show .top{display:none}
 .ball b small{font-size:.5em;font-weight:800;color:var(--c)}.ball.empty{--c:#9a96a8}
 .ball.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(.4) rotate(-90deg);opacity:0}}
 .mini{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;width:60px}.mini i{aspect-ratio:1;border-radius:2px;background:var(--line)}.mini i.on{background:var(--I)}
-#viewS{height:100vh;height:100dvh;display:grid;grid-template-columns:minmax(0,36fr) minmax(0,64fr);gap:2.4vw;padding:2.6vh 2.4vw;overflow:hidden}
-.sl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vh;border-radius:3vh;background:var(--pan);padding:2.5vh 1.5vw}
-.sl .big{--s:min(36vh,27vw)}.scnt{font-weight:800;font-size:min(3.4vh,2.2vw)}
+#viewS{height:100vh;height:100dvh;display:grid;grid-template-columns:minmax(0,36fr) minmax(0,64fr);grid-template-rows:minmax(0,1fr);gap:2.4vw;padding:2.6vh 2.4vw;overflow:hidden}
+.sl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6vh;overflow:hidden;border-radius:3vh;background:var(--pan);padding:2.5vh 1.5vw}
+.sl .big{--s:min(29vh,24vw)}.scnt{font-weight:800;font-size:min(3.4vh,2.2vw)}
 .sprev{display:flex;gap:.8vw;justify-content:center;min-height:min(7vh,5vw)}.sprev .ball{--s:min(7vh,5vw)}
-.sbtn{display:grid;gap:1.2vh;width:min(100%,420px)}.sbtn .btn{font-size:min(2.6vh,1.7vw);min-height:min(7vh,64px)}.sbtn .pri{font-size:min(3.6vh,2.4vw);min-height:min(10vh,88px)}
-.slinks{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}.slinks>*{border:0;background:none;color:var(--mut);font-size:14px;text-decoration:underline;text-underline-offset:3px;min-height:36px;display:flex;align-items:center;padding:0 4px}
+.sbtn{display:grid;gap:1.4vh;width:min(100%,440px)}.sbtn .btn{font-size:min(2vh,1.35vw);min-height:min(5.2vh,46px);padding:6px 12px}.sbtn .pri{font-size:min(3.4vh,2.3vw);min-height:min(8.5vh,80px)}
+.srow2{display:flex;gap:1vw;align-items:stretch}.sb2{flex:1;display:grid;gap:1vh;align-content:center}
+.sqr{background:#fff;border-radius:1.6vh;padding:.8vh;display:grid;justify-items:center;gap:.2vh;color:#17151f}.sqr #qr2{width:min(13vh,9vw);height:min(13vh,9vw)}.sqr #qr2 svg{width:100%;height:100%;display:block}.sqr b{font-size:min(1.9vh,1.25vw);letter-spacing:.1em}
+.copy{color:var(--mut);font-size:12px;text-decoration:none!important}
+.slinks{display:flex;gap:4px 14px;flex-wrap:wrap;justify-content:center}.slinks>*{border:0;background:none;color:var(--mut);font-size:14px;text-decoration:underline;text-underline-offset:3px;min-height:36px;display:flex;align-items:center;padding:0 4px}
 .sr{display:grid;grid-template-rows:auto minmax(0,1fr);gap:2.2vh}
 .stats{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.2vw}
 .stat{background:var(--pan);border-radius:2vh;padding:1.6vh 1.2vw;display:grid;gap:.4vh;align-content:center}
@@ -94,10 +101,9 @@ body.show .top{display:none}
     <div class="sprev" id="sPrev"></div>
     <div class="sbtn">
       <button class="btn pri" id="sDraw">Draga tölu</button>
-      <button class="btn" id="sShow">Sýna bingóspjald</button>
-      <button class="btn" id="sNew">Nýtt bingó</button>
+      <div class="srow2"><div class="sqr" id="sqr"><div id="qr2"></div><b id="qr2k"></b></div><div class="sb2"><button class="btn" id="sShow">Sýna bingóspjald</button><button class="btn" id="sNew">Nýtt bingó</button></div></div>
     </div>
-    <div class="slinks"><button id="sQR">Sýna QR-kóða</button><button id="sFull">Fullur skjár</button><a href="#stjorn">Stjórnborð</a></div>
+    <div class="slinks"><button id="sQR">Stór QR-kóði</button><button id="sFull">Fullur skjár</button><a href="#stjorn">Stjórnborð</a><span class="copy">© davidscheving@gmail.com</span></div>
   </div>
   <div class="sr">
     <div class="stats">
@@ -107,7 +113,7 @@ body.show .top{display:none}
       <div class="stat"><span>Eiga eina tölu eftir</span><strong id="sNear">0</strong></div>
     </div>
     <div class="lobby" id="sLobby">
-      <div class="qrbox"><div id="qr"></div><strong>Skannaðu og fáðu spjald</strong><small id="qrUrl"></small></div>
+      <div class="qrbox"><div id="qr"></div><strong>Skannaðu og fáðu spjald</strong><span id="qrKodi" style="font-weight:800;font-size:min(2.6vh,1.7vw)"></span><small id="qrUrl"></small></div>
       <div class="names"><h3 id="nHead">Bíð eftir spilurum…</h3><div class="nlist" id="nList"></div></div>
     </div>
     <div class="sboard" id="sBoard"></div>
@@ -187,6 +193,8 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
       <div style="display:grid;gap:10px">
         <div class="row"><span style="font-weight:700">Spjöld á spilara, að hámarki</span><div class="seg" id="maxSeg"></div></div>
         <label class="tog" style="padding-top:0"><input type="checkbox" id="oOpen"><span>Opið fyrir skráningu í síma (QR-kóði)</span></label>
+        <div class="row"><span style="font-weight:700">Leikkóði:</span><strong id="kodiTxt" style="font-size:24px;letter-spacing:.12em"></strong><button class="btn" type="button" id="newKodi">Nýr kóði</button></div>
+        <p class="mut" style="margin:0;font-size:14px">Aðeins þeir sem hafa kóðann (úr QR-kóðanum á skjánum) geta skráð sig. Fáðu nýjan kóða ef hann hefur borist út fyrir salinn.</p>
         <p class="mut" style="margin:0;font-size:14px" id="nextInfo"></p>
       </div>
       <form id="addForm" style="display:grid;gap:8px">
@@ -239,8 +247,9 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
   <form class="reg hide" id="pReg">
     <h2>Vertu með í bingó</h2>
     <label style="display:grid;gap:6px;font-weight:700">Nafn eða gælunafn<input class="inp" id="regName" maxlength="40" autocomplete="nickname" required></label>
+    <label style="display:grid;gap:6px;font-weight:700" id="regKodiL">Leikkóði (stendur á skjánum)<input class="inp" id="regKodi" maxlength="8" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.12em"></label>
     <div style="display:grid;gap:6px"><span style="font-weight:700">Hve mörg spjöld?</span><div class="seg" id="regCnt"></div></div>
-    <button class="btn pri" id="regBtn">Fá spjöld</button>
+    <button class="btn pri" id="regBtn">Sækja spjöld</button>
     <p class="mut" style="margin:0" id="regMsg"></p>
   </form>
   <div class="empty hide" id="pClosed"><h2>Skráningu er lokið</h2><p class="mut" style="margin:0">Talaðu við stjórnandann ef þú vilt vera með.</p></div>
@@ -250,10 +259,11 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
   <section class="band" id="pTools"><div class="setup">
     <div id="pManual" class="setup" style="margin:0"><h2>Mín spjöld</h2>
     <form id="pForm" class="setup" style="margin:0"><div class="five" id="five"></div><button class="btn pri">Vista spjöld</button></form></div>
-    <button class="btn" id="pClear" type="button">Hreinsa merkingar</button>
-    <p class="mut" style="margin:0;font-size:14px">Smelltu á tölu til að merkja hana, aftur til að taka merkið af. Merkingarnar geymast í þessum síma og hreinsast sjálfkrafa þegar nýtt bingó byrjar.</p>
   </div></section>
+  <div class="pfoot"><button class="lnk" id="pClear" type="button">Hreinsa merkingar</button><span class="copy">© davidscheving@gmail.com</span></div>
 </main>
+
+<footer class="foot">© davidscheving@gmail.com</footer>
 
 <style>
 .ov{position:fixed;inset:0;background:rgba(10,6,20,.55);display:grid;place-items:center;z-index:30;padding:16px}.dlg{background:var(--bg);border-radius:22px;padding:24px;max-width:420px;display:grid;gap:14px}
@@ -2603,7 +2613,9 @@ const arr=v=>Array.isArray(v)?v:(v&&typeof v==='object'?Object.values(v):[]);
 /* ---------- state ---------- */
 const DEF={round:1,pattern:'lina',custom:[],drawn:[],opts:{last:false,hint:false,auto:false,max:3,open:true}};
 const int=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
-let S=structuredClone(DEF),A={players:[]},NEXT=1;
+let S=structuredClone(DEF),A={players:[]},NEXT=1,KODI='';
+const KA='ACDEFHJKMNPRTUVWXY3479',newCode=()=>{const r=new Uint32Array(5);crypto.getRandomValues(r);return [...r].map(x=>KA[x%KA.length]).join('')};
+const normCode=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 function cleanS(d){const o=structuredClone(DEF);if(!d||typeof d!=='object')return o;
  if(int(d.round,1,1e12))o.round=d.round;if(PAT.some(p=>p.id===d.pattern))o.pattern=d.pattern;
@@ -2621,7 +2633,7 @@ const allCards=()=>{const o=new Map();A.players.forEach((p,k)=>p.c.forEach(c=>{i
 const pname=k=>A.players[k]?.n||`Spilari ${k+1}`;
 function takeNext(cur,count){let n=cur||1;const out=[];while(out.length<count&&n<=NC){if(n!==DUP)out.push(n);n++}return out.length===count?{out,n}:null}
 async function alloc(count){if(!FB){const r=takeNext(NEXT,count);if(!r)throw new Error('full');NEXT=r.n;return r.out}
- let got=null;const res=await dbr.ref('next').transaction(cur=>{const r=takeNext(cur||1,count);if(!r)return;got=r.out;return r.n});if(!res.committed||!got)throw new Error('full');return got}
+ let got=null;const k=isAdmin?KODI:P.code;const res=await dbr.ref('next').transaction(cur=>{const base=typeof cur==='number'?cur:(cur&&cur.n)||1;const r=takeNext(base,count);if(!r)return;got=r.out;return {n:r.n,k}});if(!res.committed||!got)throw new Error('full');return got}
 
 /* ---------- shared bits ---------- */
 function ballHTML(n,cls=''){if(!n)return `<div class="ball empty ${cls}"><b>–</b></div>`;const L=letter(n);return `<div class="ball ${cls}" style="--c:var(--${L})"><b><small>${L}</small>${n}</b></div>`}
@@ -2639,7 +2651,8 @@ function segHTML(max,cur){return rng(max).map(i=>`<button type="button" data-k="
 
 /* ---------- show mode ---------- */
 let lastShown=null,qrMade='',forceQR=false;
-const playerURL=()=>location.origin+location.pathname+'#spilari';
+const playerURL=()=>location.origin+location.pathname+'#spilari'+(FB&&KODI?'-'+KODI:'');
+const qrCache={};function makeQR(el,u){if(qrCache[el.id]===u||!window.qrcode)return;const q=qrcode(0,'M');q.addData(u);q.make();el.innerHTML=q.createSvgTag({cellSize:8,margin:2,scalable:true});qrCache[el.id]=u}
 function renderShow(){const d=S.drawn,last=d[d.length-1],p=pat(),ds=new Set(d),{N}=analyse();
  const isNew=last!==lastShown;lastShown=last;
  $('#sBall').innerHTML=ballHTML(last,'big'+(isNew&&last?' pop':''));
@@ -2649,8 +2662,9 @@ function renderShow(){const d=S.drawn,last=d[d.length-1],p=pat(),ds=new Set(d),{
  $('#sMini').innerHTML=miniHTML(p);$('#sPat').textContent=p.n;
  $('#sPl').textContent=A.players.length;$('#sCards').textContent=allCards().size;$('#sNear').textContent=N.length;
  const lobby=(d.length===0||forceQR);
- $('#sLobby').classList.toggle('hide',!lobby);$('#sBoard').classList.toggle('hide',lobby);$('#sQR').textContent=forceQR?'Fela QR-kóða':'Sýna QR-kóða';$('#sQR').classList.toggle('hide',d.length===0);
- if(lobby){const u=playerURL();if(qrMade!==u&&window.qrcode){const q=qrcode(0,'M');q.addData(u);q.make();$('#qr').innerHTML=q.createSvgTag({cellSize:8,margin:2,scalable:true});qrMade=u}$('#qrUrl').textContent=u;
+ const smallQR=!lobby&&S.opts.open&&(!FB||!!KODI);$('#sqr').classList.toggle('hide',!smallQR);if(smallQR){makeQR($('#qr2'),playerURL());$('#qr2k').textContent=FB&&KODI?KODI:''}
+ $('#sLobby').classList.toggle('hide',!lobby);$('#sBoard').classList.toggle('hide',lobby);$('#sQR').textContent=forceQR?'Fela stóran QR-kóða':'Stór QR-kóði';$('#sQR').classList.toggle('hide',d.length===0);
+ if(lobby){const u=playerURL();makeQR($('#qr'),u);$('#qrUrl').textContent=u;$('#qrKodi').textContent=FB&&KODI?'Leikkóði: '+KODI:'';
   const ps=[...A.players].sort((a,b)=>b.t-a.t);$('#nHead').textContent=ps.length?ps.length===1?'1 spilari kominn':`${ps.length} spilarar komnir`:(S.opts.open?'Bíð eftir spilurum…':'Skráning er lokuð');
   $('#nList').innerHTML=ps.map(x=>`<span>${esc(x.n||'Spilari')}</span>`).join('')}
  else $('#sBoard').innerHTML=[...LET].map((L,r)=>`<div class="srow"><span class="L${L}">${L}</span>${rng(15).map(k=>{const n=r*15+k+1;return `<i class="${ds.has(n)?'on':''} ${n===last?'last':''}" style="--c:var(--${L})">${n}</i>`}).join('')}</div>`).join('');
@@ -2671,6 +2685,7 @@ function renderAdmin(){const p=pat(),{W,N,has}=analyse(),cards=allCards();
  $('#customGrid').innerHTML=rng(25).map(i=>`<button data-x="${i}" class="${i===12||S.custom.includes(i)?'on':''}" aria-label="Reitur ${i+1}" ${i===12?'disabled':''}></button>`).join('');
  $('#oLast').checked=S.opts.last;$('#oHint').checked=S.opts.hint;$('#oAuto').checked=S.opts.auto;$('#oOpen').checked=S.opts.open;
  $('#maxSeg').innerHTML=segHTML(5,S.opts.max);
+ $('#kodiTxt').textContent=FB?(KODI||'…'):'(ekki notaður)';$('#newKodi').classList.toggle('hide',!FB);
  $('#nextInfo').textContent=`Næsta lausa spjald: nr. ${NEXT>NC?'– (öll farin)':NEXT}. Spjald nr. ${DUP} er sleppt því það er eins og nr. 36.`;
  $('#aPat').textContent=p.n;$('#kD').textContent=S.drawn.length;$('#kP').textContent=A.players.length;$('#kC').textContent=cards.size;$('#kN').textContent=N.length;
  $('#alert').innerHTML=W.length?`<div class="alert">BINGÓ! ${W.map(w=>`nr. ${w.id} (${esc(pname(w.k))})`).join(', ')}</div>`:'';
@@ -2692,12 +2707,14 @@ let pIdx=0,regBusy=false;const savP=()=>ls.set('bingo.player',P);
 const myCards=()=>FB?(me?me.c:[]):P.cards;
 function pMarks(id){const g=grid(id),m=new Set(P.marks[id]||[]);if(S.opts.auto&&(live||!FB)){const ds=new Set(S.drawn);g.forEach((v,i)=>{if(v&&ds.has(v))m.add(i)})}return m}
 function renderPlayer(){
+ {const h=location.hash.slice(1);if(h.startsWith('spilari-')){const c=normCode(h.slice(8));if(c&&c!==P.code){P.code=c;savP()}}}
+ $('#regKodiL').classList.toggle('hide',!FB||!!P.code);
  if((live||!FB)&&P.round!==S.round){if(P.round!==null)P.marks={};P.round=S.round;savP()}
  const d=S.drawn,last=d[d.length-1],p=pat(),al=alts(p),ds=new Set(d),has=n=>ds.has(n),cards=myCards();
  $('#pbar').innerHTML=`${S.opts.last?ballHTML(last):`<div class="mini">${miniHTML(p)}</div>`}<div><strong>${FB&&me?esc(me.n)+' · ':''}${esc(p.n)}</strong><br><span class="mut">${S.opts.last?(last?`Síðasta tala: ${letter(last)} ${last}`:'Engin tala dregin enn'):esc(p.d)}</span></div>`;
  const needReg=FB&&meLoaded&&!me;
  $('#pReg').classList.toggle('hide',!(needReg&&S.opts.open));$('#pClosed').classList.toggle('hide',!(needReg&&!S.opts.open));
- $('#pEmpty').classList.toggle('hide',FB||cards.length>0);$('#pManual').classList.toggle('hide',FB);$('#pTools').classList.toggle('hide',FB&&!cards.length);
+ $('#pEmpty').classList.toggle('hide',FB||cards.length>0);$('#pTools').classList.toggle('hide',FB);$('#pClear').classList.toggle('hide',!cards.length);
  if(needReg){const mx=S.opts.max;if(P.cnt>mx)P.cnt=mx;$('#regCnt').innerHTML=segHTML(mx,P.cnt);}
  $('#nav').classList.toggle('hide',cards.length<2);
  $('#track').innerHTML=cards.map((id,k)=>{const g=grid(id),m=pMarks(id),hm=i=>m.has(i)||g[i]===0;let st='',won=false;
@@ -2711,10 +2728,10 @@ function renderFive(){$('#five').innerHTML=rng(5).map(i=>`<input class="inp" inp
 
 /* ---------- views ---------- */
 let V='spjold';
-function view(){const h=location.hash.slice(1),solo=h==='spilari';
+function view(){const h=location.hash.slice(1),solo=h==='spilari'||h.startsWith('spilari-');
  if(solo)V='spjold';else if(FB&&!isAdmin)V='login';else V=['stjorn','syning'].includes(h)?h:'stjorn';
  $('#tabs').classList.toggle('hide',!(isAdmin&&!solo));$('#signOut').classList.toggle('hide',!(FB&&isAdmin&&!solo));
- document.body.classList.toggle('show',V==='syning');
+ document.body.classList.toggle('show',V==='syning');document.body.classList.toggle('solo',solo||(V==='spjold'&&FB));
  for(const [id,v] of [['#viewA','stjorn'],['#viewS','syning'],['#viewP','spjold'],['#viewL','login']])$(id).classList.toggle('hide',V!==v);
  if(V!=='syning')$('#ovCard').classList.add('hide');
  document.querySelectorAll('#tabs a').forEach(a=>a.dataset.v===V?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));render()}
@@ -2751,7 +2768,8 @@ $('#addForm').onsubmit=async e=>{e.preventDefault();const msg=$('#addMsg'),name=
  msg.textContent=`${name} fékk spjöld nr. ${c.join(', ')}.`;$('#addName').value='';$('#addInp').value='';render()};
 $('#plBody').onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=b.dataset.del;if(FB)dbr.ref('players/'+id).remove().catch(err);else{A.players=A.players.filter(p=>p.id!==id);saveLocalA();render()}};
 $('#clrBtn').onclick=()=>confirmBox('Nýtt kvöld?','Allir spilarar eru fjarlægðir og úthlutun spjalda byrjar aftur á spjaldi 1. Spilarar þurfa að skrá sig aftur.',()=>{
- if(FB){dbr.ref().update({players:null,next:1}).catch(err)}else{A.players=[];NEXT=1;saveLocalA()}S.drawn=[];S.round++;saveS();render()});
+ if(FB){KODI=newCode();dbr.ref().update({players:null,next:{n:1},'stjorn/kodi':KODI}).catch(err)}else{A.players=[];NEXT=1;saveLocalA()}S.drawn=[];S.round++;saveS();render()});
+$('#newKodi').onclick=()=>confirmBox('Nýr leikkóði?','Gamli kóðinn og QR-kóðinn hætta að virka. Þeir sem þegar eru skráðir halda spjöldunum sínum.',()=>{KODI=newCode();dbr.ref('stjorn/kodi').set(KODI).catch(err);qrMade='';render()});
 $('#chkForm').onsubmit=e=>{e.preventDefault();renderChk()};
 $('#track').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const id=+b.dataset.c,i=+b.dataset.i,g=grid(id);if(g[i]===0)return;const m=new Set(P.marks[id]||[]);
  if(S.opts.auto&&S.drawn.includes(g[i])&&!m.has(i))return;m.has(i)?m.delete(i):m.add(i);P.marks[id]=[...m];savP();renderPlayer()};
@@ -2763,9 +2781,10 @@ $('#pForm').onsubmit=e=>{e.preventDefault();const v=[...$('#five').querySelector
 $('#pClear').onclick=()=>{P.marks={};savP();renderPlayer()};
 $('#regCnt').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;P.cnt=+b.dataset.k;savP();renderPlayer()};
 $('#pReg').onsubmit=async e=>{e.preventDefault();if(regBusy||!uid)return;const name=$('#regName').value.trim().slice(0,40),msg=$('#regMsg');if(!name){msg.textContent='Skráðu nafn.';return}
+ const kc=normCode($('#regKodi').value)||P.code;if(!kc){msg.textContent='Skráðu leikkóðann sem stendur á skjánum.';return}P.code=kc;savP();
  regBusy=true;$('#regBtn').disabled=true;msg.textContent='Sæki spjöld…';
- try{const c=await alloc(Math.min(P.cnt||1,S.opts.max));await dbr.ref('players/'+uid).set({n:name,c,t:firebase.database.ServerValue.TIMESTAMP});P.marks={};savP();msg.textContent=''}
- catch(x){msg.textContent=x.message==='full'?'Því miður, öll spjöld eru farin.':'Skráning tókst ekki. Er skráningin opin? Reyndu aftur.';console.error(x)}
+ try{const c=await alloc(Math.min(P.cnt||1,S.opts.max));await dbr.ref('players/'+uid).set({n:name,c,k:kc,t:firebase.database.ServerValue.TIMESTAMP});P.marks={};savP();msg.textContent=''}
+ catch(x){msg.textContent=x.message==='full'?'Því miður, öll spjöld eru farin.':(S.opts.open?'Skráning tókst ekki. Athugaðu leikkóðann á skjánum og reyndu aftur.':'Skráningu er lokið.');if(x.message!=='full'){P.code='';savP();$('#regKodi').value='';renderPlayer()};console.error(x)}
  regBusy=false;$('#regBtn').disabled=false};
 $('#signIn').onclick=()=>{if(!auth)return;$('#lErr').textContent='';auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>{$('#lErr').textContent='Innskráning mistókst: '+(e.code||e.message)})};
 $('#signOut').onclick=()=>auth&&auth.signOut();
@@ -2778,11 +2797,11 @@ renderFive();view();
 let subs={};
 function sub(key,ref,fn){if(subs[key])return;subs[key]=ref;ref.on('value',fn,e=>{console.error(key,e);if(key==='me'){meLoaded=true;render()}})}
 function unsub(key){if(subs[key]){subs[key].off();delete subs[key]}}
-async function wire(){if(!FB||!auth)return;const u=auth.currentUser,solo=location.hash==='#spilari';
+async function wire(){if(!FB||!auth)return;const u=auth.currentUser,solo=location.hash==='#spilari'||location.hash.startsWith('#spilari-');
  isAdmin=!!(u&&!u.isAnonymous&&u.email&&u.email.toLowerCase()===CONFIG.adminEmail.toLowerCase()&&u.emailVerified);
  sub('game',dbr.ref('game'),s=>{S=cleanS(s.val());if(!s.exists()&&isAdmin)saveS();render()});
- if(isAdmin){sub('players',dbr.ref('players'),s=>{const v=s.val()||{};A.players=Object.entries(v).map(([id,p])=>cleanP(id,p)).filter(Boolean).sort((a,b)=>a.t-b.t);render()});sub('next',dbr.ref('next'),s=>{NEXT=s.val()||1;render()})}
- else{unsub('players');unsub('next');A.players=[]}
+ if(isAdmin){sub('players',dbr.ref('players'),s=>{const v=s.val()||{};A.players=Object.entries(v).map(([id,p])=>cleanP(id,p)).filter(Boolean).sort((a,b)=>a.t-b.t);render()});sub('next',dbr.ref('next'),s=>{const v=s.val();if(typeof v==='number'){dbr.ref('next').set({n:v,k:KODI||''}).catch(err)}NEXT=(typeof v==='number'?v:v&&v.n)||1;render()});sub('kodi',dbr.ref('stjorn/kodi'),s=>{const v=s.val();if(typeof v==='string'&&v){KODI=v}else if(!s.exists()){KODI=newCode();dbr.ref('stjorn/kodi').set(KODI).catch(err)}qrMade='';render()})}
+ else{unsub('players');unsub('next');unsub('kodi');A.players=[]}
  if(solo&&!u){try{await auth.signInAnonymously()}catch(e){$('#regMsg').textContent='Tenging mistókst ('+(e.code||'')+'). Endurhlaðið síðuna.'}return}
  uid=u?u.uid:null;
  if(solo&&uid&&!subs.me)sub('me',dbr.ref('players/'+uid),s=>{me=cleanP(uid,s.val());meLoaded=true;render()});
