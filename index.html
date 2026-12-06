@@ -2628,7 +2628,7 @@ function setSync(t,on){const s=$('#sync');s.classList.toggle('on',!!on);s.lastEl
 if(!FB){S=cleanS(ls.get('bingo.caller'));const a=ls.get('bingo.admin');A.players=arr(a&&a.players).map((p,k)=>cleanP('l'+k+'_'+(p.id||''),p)).filter(Boolean);NEXT=int(ls.get('bingo.next'),1,NC+1)?ls.get('bingo.next'):1;setSync('Á þessu tæki',false)}
 function saveS(){if(FB){if(!isAdmin)return;dbr.ref('game').set(structuredClone(S)).catch(err)}else ls.set('bingo.caller',S)}
 function saveLocalA(){ls.set('bingo.admin',{players:A.players});ls.set('bingo.next',NEXT)}
-function err(e){console.error(e);setSync('Villa: '+(e&&e.code||'vistun mistókst'),false)}
+function err(e){console.error(e);setSync('Villa: '+(e&&e.code||'vistun mistókst'),false);const m=$('#addMsg');if(m)m.textContent='Villa við vistun: '+(e&&(e.code||e.message)||'');}
 const allCards=()=>{const o=new Map();A.players.forEach((p,k)=>p.c.forEach(c=>{if(!o.has(c))o.set(c,k)}));return o};
 const pname=k=>A.players[k]?.n||`Spilari ${k+1}`;
 function takeNext(cur,count){let n=cur||1;const out=[];while(out.length<count&&n<=NC){if(n!==DUP)out.push(n);n++}return out.length===count?{out,n}:null}
@@ -2768,7 +2768,9 @@ $('#addForm').onsubmit=async e=>{e.preventDefault();const msg=$('#addMsg'),name=
  msg.textContent=`${name} fékk spjöld nr. ${c.join(', ')}.`;$('#addName').value='';$('#addInp').value='';render()};
 $('#plBody').onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=b.dataset.del;if(FB)dbr.ref('players/'+id).remove().catch(err);else{A.players=A.players.filter(p=>p.id!==id);saveLocalA();render()}};
 $('#clrBtn').onclick=()=>confirmBox('Nýtt kvöld?','Allir spilarar eru fjarlægðir og úthlutun spjalda byrjar aftur á spjaldi 1. Spilarar þurfa að skrá sig aftur.',()=>{
- if(FB){KODI=newCode();dbr.ref().update({players:null,next:{n:1},'stjorn/kodi':KODI}).catch(err)}else{A.players=[];NEXT=1;saveLocalA()}S.drawn=[];S.round++;saveS();render()});
+ const msg=$('#addMsg');S.drawn=[];S.round++;saveS();
+ if(FB){msg.textContent='Hreinsa…';(async()=>{try{await dbr.ref('players').remove();await dbr.ref('next').set({n:1,k:''});KODI=newCode();await dbr.ref('stjorn/kodi').set(KODI);msg.textContent='Allir spilarar hreinsaðir. Nýr leikkóði: '+KODI+'.'}catch(e){console.error(e);msg.textContent='Tókst ekki að hreinsa ('+(e.code||e.message)+').'}render()})()}
+ else{A.players=[];NEXT=1;saveLocalA();msg.textContent='Allir spilarar hreinsaðir.'}render()});
 $('#newKodi').onclick=()=>confirmBox('Nýr leikkóði?','Gamli kóðinn og QR-kóðinn hætta að virka. Þeir sem þegar eru skráðir halda spjöldunum sínum.',()=>{KODI=newCode();dbr.ref('stjorn/kodi').set(KODI).catch(err);qrMade='';render()});
 $('#chkForm').onsubmit=e=>{e.preventDefault();renderChk()};
 $('#track').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const id=+b.dataset.c,i=+b.dataset.i,g=grid(id);if(g[i]===0)return;const m=new Set(P.marks[id]||[]);
